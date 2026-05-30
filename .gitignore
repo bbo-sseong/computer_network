@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# App data (regenerated at runtime)
+app.db
+uploads/*
+!uploads/.gitkeep
+
+# Large media — do NOT submit the video file (see videos/README.txt)
+videos/*.mp4

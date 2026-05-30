@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Lab</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div>
+          <div id="me-name" class="me-name">…</div>
+          <div id="me-handle" class="me-handle">@…</div>
+        </div>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </header>
+
+      <div class="chats-label">Chats</div>
+      <ul id="contact-list" class="contact-list"></ul>
+
+      <button id="refresh-btn" class="refresh-btn" title="Refresh contacts">⟳</button>
+    </aside>
+
+    <!-- Main panel -->
+    <main class="main">
+      <header class="main-header">
+        <div class="peer-info">
+          <div id="peer-avatar" class="avatar hidden"></div>
+          <div>
+            <div id="peer-name" class="peer-name">Select a chat</div>
+            <div id="peer-status" class="peer-status"></div>
+          </div>
+        </div>
+        <div id="weather-badge" class="weather-badge">⛅ loading weather…</div>
+      </header>
+
+      <!-- Chat view -->
+      <section id="chat-view" class="chat-view">
+        <div id="messages" class="messages">
+          <div class="empty-state">Pick a contact on the left to start chatting.</div>
+        </div>
+        <form id="composer" class="composer hidden">
+          <label class="attach-btn" title="Attach a file">
+            📎<input id="file-input" type="file" hidden />
+          </label>
+          <input id="message-input" type="text" placeholder="Type a message…" autocomplete="off" />
+          <button type="submit" class="send-btn" title="Send">➤</button>
+        </form>
+      </section>
+
+      <!-- Video room view -->
+      <section id="video-view" class="video-view hidden">
+        <h2>🎬 HW4 Live Stream Room</h2>
+        <p class="video-note">The server streams <code>videos/sample.mp4</code> over HTTP with Range
+          support — open this room in two browsers to watch together.</p>
+        <video id="stream-video" class="stream-video" controls preload="metadata">
+          <source src="/api/stream/video" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div id="video-status" class="video-status"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Lab — Login</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <h1 class="auth-logo">💬 Research Lab</h1>
+    <p class="auth-sub">Computer Networks HW5 Messenger</p>
+
+    <div class="tabs">
+      <button id="tab-login" class="tab active" onclick="showTab('login')">Log in</button>
+      <button id="tab-signup" class="tab" onclick="showTab('signup')">Sign up</button>
+    </div>
+
+    <!-- Login form -->
+    <form id="login-form" class="auth-form">
+      <input id="login-username" type="text" placeholder="Username" autocomplete="username" required />
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required />
+      <button type="submit" class="primary-btn">Log in</button>
+    </form>
+
+    <!-- Signup form -->
+    <form id="signup-form" class="auth-form hidden">
+      <input id="signup-username" type="text" placeholder="Username" required />
+      <input id="signup-display" type="text" placeholder="Display name (e.g. Boseong Kim)" required />
+      <input id="signup-password" type="password" placeholder="Password" autocomplete="new-password" required />
+      <button type="submit" class="primary-btn">Create account</button>
+    </form>
+
+    <p id="auth-error" class="auth-error"></p>
+
+    <div class="hint">
+      <strong>Demo accounts</strong> (password = username + <code>123</code>):<br />
+      alice / bob / mina / taylor / emily &nbsp;→&nbsp; e.g. <code>alice</code> / <code>alice123</code>
+    </div>
+  </div>
+
+  <script>
+    function showTab(which) {
+      const isLogin = which === "login";
+      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("signup-form").classList.toggle("hidden", isLogin);
+      document.getElementById("tab-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-signup").classList.toggle("active", !isLogin);
+      document.getElementById("auth-error").textContent = "";
+    }
+
+    function showError(msg) {
+      document.getElementById("auth-error").textContent = msg;
+    }
+
+    async function postJson(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Request failed");
+      return data;
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await postJson("/api/auth/login", {
+          username: document.getElementById("login-username").value,
+          password: document.getElementById("login-password").value,
+        });
+        window.location.href = "/";
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await postJson("/api/auth/signup", {
+          username: document.getElementById("signup-username").value,
+          display_name: document.getElementById("signup-display").value,
+          password: document.getElementById("signup-password").value,
+        });
+        window.location.href = "/";
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+  </script>
+</body>
+</html>
